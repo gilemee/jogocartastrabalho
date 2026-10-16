@@ -45,6 +45,8 @@ public class SecurityConfig {
 						.requestMatchers("/usuarios/**").hasAnyRole("JOGADOR", "ADMINISTRADOR")
 						.requestMatchers(HttpMethod.GET, "/decks/{id}").hasAnyRole("JOGADOR", "ADMINISTRADOR")
 						
+						.requestMatchers("/arquivos/**").hasAnyRole("JOGADOR", "ADMINISTRADOR")
+						
 						.requestMatchers("/elementos").hasAnyRole("JOGADOR", "ADMINISTRADOR")
 						.requestMatchers("/elementos/**").hasAnyRole("JOGADOR", "ADMINISTRADOR")
 						.requestMatchers("/simbolos").hasAnyRole("JOGADOR", "ADMINISTRADOR")

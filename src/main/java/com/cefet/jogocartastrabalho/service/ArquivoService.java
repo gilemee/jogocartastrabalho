@@ -1,59 +1,59 @@
 package com.cefet.jogocartastrabalho.service;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.UUID;
+import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.cefet.jogocartastrabalho.entity.Arquivo;
 import com.cefet.jogocartastrabalho.repository.ArquivoRepository;
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 
 @Service
 public class ArquivoService {
 
-	@Autowired
-	private ArquivoRepository arquivoRepository;
+    @Autowired
+    private ArquivoRepository arquivoRepository;
 
-	@Value("${app.upload.dir}")
-	private String diretorioUpload;
+    @Autowired
+    private Cloudinary cloudinary;
 
-	public Arquivo salvar(MultipartFile arquivo) throws IOException {
+    public Arquivo salvar(MultipartFile arquivo) throws IOException {
 
-		Path diretorio = Paths.get(diretorioUpload);
+        String nomeOriginal = arquivo.getOriginalFilename();
 
-		if (!Files.exists(diretorio)) {
-			Files.createDirectories(diretorio);
-		}
+        Map resultadoUpload = cloudinary.uploader().upload(arquivo.getBytes(), ObjectUtils.asMap("folder", "api-upload",  "resource_type", "auto"));
 
-		String nomeOriginal = arquivo.getOriginalFilename();
+        String publicId = resultadoUpload.get("public_id").toString();
+        String url = resultadoUpload.get("secure_url").toString();
 
-		String extensao = "";
+        Arquivo entidade = new Arquivo();
 
-		if (nomeOriginal != null && nomeOriginal.contains(".")) {
-			extensao = nomeOriginal.substring(nomeOriginal.lastIndexOf("."));
-		}
+        entidade.setNomeOriginal(nomeOriginal);
+        entidade.setNomeArmazenado(publicId);
+        entidade.setTipo(arquivo.getContentType());
+        entidade.setTamanho(arquivo.getSize());
+        entidade.setCaminho(publicId);
+        entidade.setUrl(url);
 
-		String nomeArmazenado = UUID.randomUUID().toString() + extensao;
+        return arquivoRepository.save(entidade);
+    }
 
-		Path destino = diretorio.resolve(nomeArmazenado);
+    public List<Arquivo> listar() {
+        return arquivoRepository.findAll();
+    }
 
-		Files.copy(arquivo.getInputStream(), destino, StandardCopyOption.REPLACE_EXISTING);
+    public Arquivo buscarPorId(Long id) {
+        return arquivoRepository.findById(id).orElseThrow(() -> new RuntimeException("Arquivo não encontrado."));
+    }
 
-		Arquivo entidade = new Arquivo();
-
-		entidade.setNomeOriginal(nomeOriginal);
-		entidade.setNomeArmazenado(nomeArmazenado);
-		entidade.setTipo(arquivo.getContentType());
-		entidade.setTamanho(arquivo.getSize());
-		entidade.setCaminho(destino.toString());
-
-		return arquivoRepository.save(entidade);
-	}
+    public void excluir(Long id) throws IOException {
+        Arquivo arquivo = arquivoRepository.findById(id).orElseThrow(() -> new RuntimeException("Arquivo não encontrado."));
+        cloudinary.uploader().destroy(arquivo.getCaminho(), ObjectUtils.asMap("resource_type", "image"));
+        arquivoRepository.delete(arquivo);
+    }
 }

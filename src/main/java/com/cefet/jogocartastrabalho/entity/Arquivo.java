@@ -36,4 +36,7 @@ public class Arquivo {
 	
 	@Column(nullable = false)
 	private String caminho;
+    
+    @Column(nullable = false)
+    private String url;    
 }
