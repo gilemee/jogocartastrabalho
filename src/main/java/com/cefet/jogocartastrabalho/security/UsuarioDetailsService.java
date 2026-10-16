@@ -28,7 +28,7 @@ public class UsuarioDetailsService implements UserDetailsService {
         return User.builder()
             .username(usuario.getLogin())
             .password(usuario.getSenha())
-            .authorities(usuario.getPerfil().name())
+            .authorities("ROLE_" + usuario.getPerfil().name())
             .build();
     }
 }
