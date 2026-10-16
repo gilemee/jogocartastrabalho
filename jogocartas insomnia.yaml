@@ -1,0 +1,599 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Jogo de Cartas - API
+meta:
+  id: wrk_ec9fdbb9eedb411aab72fc752f26e3a2
+  created: 1792032375324
+  modified: 1792032375324
+  description: ""
+collection:
+  - name: 01 - Login e cadastro (públicos)
+    meta:
+      id: fld_521bc436bd564d698655537944a6e334
+      created: 1792027440000
+      modified: 1792088673633
+      sortKey: -1792088660402
+      description: Rotas que devem poder ser chamadas sem JWT.
+    children:
+      - url: "{{ _.base_url }}/login"
+        name: "Login "
+        meta:
+          id: req_872d05d9dc704c13a54df26c9ea112f0
+          created: 1792027440000
+          modified: 1792157157706
+          isPrivate: false
+          description: Use um usuário cadastrado.
+          sortKey: 1000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "login": "zé",
+              "senha": "1234"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: none
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/usuarios"
+        name: Cadastrar usuário
+        meta:
+          id: req_61a3e4beb767485a978f02a975d2580f
+          created: 1792032375341
+          modified: 1792156511058
+          isPrivate: false
+          description: ""
+          sortKey: 2000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "login": "zé",
+              "senha": "1234",
+            	"perfil": "JOGADOR"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/usuarios/existe?login=odilon"
+        name: Verificar se login existe
+        meta:
+          id: req_e286aed299134d1a93e95e689f79c69b
+          created: 1792032375343
+          modified: 1792113273815
+          isPrivate: false
+          description: ""
+          sortKey: 3000
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Usuario
+    meta:
+      id: fld_ff0aaf9fde684d8392db8c4361d8c7df
+      created: 1792088647097
+      modified: 1792088647097
+      sortKey: -1792088647097
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/usuarios/senha"
+        name: Alterar minha senha
+        meta:
+          id: req_1710cd27a83847f796c52e12842021d9
+          created: 1792032375348
+          modified: 1792158721418
+          isPrivate: false
+          description: ""
+          sortKey: -1792089264358
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "senha": "1234"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/usuarios/excluir"
+        name: Excluir minha conta
+        meta:
+          id: req_3f3718ae38f041f0b4c377d26f1c9899
+          created: 1792032375349
+          modified: 1792094317890
+          isPrivate: false
+          description: ""
+          sortKey: -1792089264258
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/usuarios"
+        name: ADMIN - listar usuários
+        meta:
+          id: req_477017bd0bf74c058a12d983acfcea2a
+          created: 1792032375358
+          modified: 1792094244477
+          isPrivate: false
+          description: ""
+          sortKey: -1792089264458
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/usuarios/4"
+        name: Buscar por ID
+        meta:
+          id: req_472a5c06361a4a2185d7ed75cb00b8a1
+          created: 1792089279596
+          modified: 1792094290562
+          isPrivate: false
+          description: ""
+          sortKey: -1792089264408
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/usuarios/foto"
+        name: Alterar minha foto
+        meta:
+          id: req_cd01e3e9589b4103b9e90e3ba54d3fca
+          created: 1792089344351
+          modified: 1792094358424
+          isPrivate: false
+          description: ""
+          sortKey: -1792089264308
+        method: PATCH
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: arquivo
+              value: ""
+              description: ""
+              disabled: false
+              multiline: false
+              fileName: C:\Users\Usuario\Documents\Pasta Guilherme\imagens\goomy.gif
+              type: file
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+        authentication:
+          type: bearer
+          token: "{{  _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/arquivos/4"
+        name: Buscar foto por ID
+        meta:
+          id: req_844540e550a54498b7f7c31cd76d1060
+          created: 1792113866804
+          modified: 1792115333732
+          isPrivate: false
+          description: ""
+          sortKey: -1792089264283
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Deck
+    meta:
+      id: fld_51a81fd101a44eb79e8e26b15d480f0e
+      created: 1792088653720
+      modified: 1792088653720
+      sortKey: -1792088653720
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/decks/meus"
+        name: JOGADOR - Listar meus decks
+        meta:
+          id: req_7e7b5ec79e7f444dbef2a9e7a2d86c24
+          created: 1792032375346
+          modified: 1792093127033
+          isPrivate: false
+          description: Deve identificar o usuário pelo JWT, sem passar o ID na URL.
+          sortKey: -1792088679925
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/decks"
+        name: ADMIN - listar todos os decks
+        meta:
+          id: req_e07492d060ab4d57b3e127b523fc5a66
+          created: 1792032375359
+          modified: 1792089236726
+          isPrivate: false
+          description: Só deve funcionar com token de um usuário cujo perfil seja
+            ADMINISTRADOR.
+          sortKey: -1792088679825
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/decks/1"
+        name: Buscar por ID
+        meta:
+          id: req_8987bc35cdeb4cc49059100696ea0c6f
+          created: 1792094454390
+          modified: 1792094548640
+          isPrivate: false
+          description: ""
+          sortKey: -1792094454390
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/decks"
+        name: JOGADOR- Criar deck
+        meta:
+          id: req_1907a2459d3d445f9b28faf0f31d8ea1
+          created: 1792094561904
+          modified: 1792094743138
+          isPrivate: false
+          description: ""
+          sortKey: -1792094561904
+        method: POST
+        body:
+          mimeType: application/json
+          text: >-
+            {
+            	"nome": "deck1",
+            	"monstrosId": [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/decks/2"
+        name: JOGADOR - Atualizar deck
+        meta:
+          id: req_04ef4c8cdb6b4f29bc3f0fb92af76452
+          created: 1792094746625
+          modified: 1792094883296
+          isPrivate: false
+          description: ""
+          sortKey: -1792094746625
+        method: PUT
+        body:
+          mimeType: application/json
+          text: >-
+            {
+            	"nome": "deck2",
+            	"monstrosId": [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/decks/1"
+        name: JOGADOR - Excluir deck
+        meta:
+          id: req_ba8e27edc6534b5c8c3991bd422e5e1e
+          created: 1792094827836
+          modified: 1792094864486
+          isPrivate: false
+          description: ""
+          sortKey: -1792094827836
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+          prefix: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Cartas
+    meta:
+      id: fld_755edfceed3142d7bdda7c2564b508bd
+      created: 1792088660302
+      modified: 1792088660302
+      sortKey: -1792088660302
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/elementos"
+        name: Listar elementos
+        meta:
+          id: req_c7f4980c284c41db93c1766fc8db8a99
+          created: 1792032375351
+          modified: 1792095089252
+          isPrivate: false
+          description: ""
+          sortKey: -1792088669994
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+          prefix: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/simbolos"
+        name: Listar símbolos
+        meta:
+          id: req_538ee713bcf24fd7a9f154f230a97127
+          created: 1792032375353
+          modified: 1792094996294
+          isPrivate: false
+          description: ""
+          sortKey: -1792094964051
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/monstros"
+        name: Listar monstros
+        meta:
+          id: req_802506bdb6644e2fa9b65afe7782a2d4
+          created: 1792032375356
+          modified: 1792095103580
+          isPrivate: false
+          description: ""
+          sortKey: -1792094964151
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/simbolos/monstro/1"
+        name: Listar símbolos de um monstro
+        meta:
+          id: req_ffcbbda6d5274a38bdb65127958b7ab3
+          created: 1792094916041
+          modified: 1792094958909
+          isPrivate: false
+          description: ""
+          sortKey: -1792094916041
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/simbolos/1"
+        name: Buscar símbolo por ID
+        meta:
+          id: req_b41daf9c793240be98f33ac656a27f77
+          created: 1792094963951
+          modified: 1792094992747
+          isPrivate: false
+          description: ""
+          sortKey: -1792094963951
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/elementos/1"
+        name: Buscar elemento por ID
+        meta:
+          id: req_c77eba084e0d4a029f5de0aacd08e62f
+          created: 1792095002531
+          modified: 1792095037091
+          isPrivate: false
+          description: ""
+          sortKey: -1792088669944
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/monstros/1"
+        name: Buscar monstro por ID
+        meta:
+          id: req_b8c0e852a00643d28e090063b5c66322
+          created: 1792095048712
+          modified: 1792095105418
+          isPrivate: false
+          description: ""
+          sortKey: -1792094964101
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/monstros/elemento/1"
+        name: Listar monstros por elemento
+        meta:
+          id: req_0aa9be1a21c94ed384741aeb73ff4cd6
+          created: 1792095112725
+          modified: 1792095162638
+          isPrivate: false
+          description: ""
+          sortKey: -1792094964076
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_ed0c41ea8eebbb188efcb71b523dad32b2958774
+    created: 1792032375493
+    modified: 1792032375493
+environments:
+  name: Base Environment
+  meta:
+    id: env_375bc0646a664aaf99598cbd884c8b60
+    created: 1792027440000
+    modified: 1792160144631
+    isPrivate: false
+  data:
+    base_url: https://jogocartastrabalho.onrender.com
+    token: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ6w6kiLCJwZXJmaWwiOiJKT0dBRE9SIiwiaWQiOjcsImlhdCI6MTc5MjE1ODIyMiwiZXhwIjoxNzkyMjQ0NjIyfQ.8TZI9vTswMCCRlto0ojTvJLQ1a5QDP4aksZDZx3cdaSKNk2EadPO5iyBCJAOFqQb
